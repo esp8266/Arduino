@@ -36,6 +36,11 @@ int eboot_command_read(struct eboot_command* cmd)
         dst[i] = RTC_MEM[i];
     }
 
+    return eboot_command_check(cmd);
+}
+
+int eboot_command_check(const struct eboot_command* cmd)
+{
     uint32_t crc32 = eboot_command_calculate_crc32(cmd);
     if ((cmd->magic & EBOOT_MAGIC_MASK) != EBOOT_MAGIC ||
         cmd->crc32 != crc32) {

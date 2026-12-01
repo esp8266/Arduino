@@ -31,6 +31,8 @@ struct eboot_command {
 
 
 int eboot_command_read(struct eboot_command* cmd);
+int eboot_command_check(const struct eboot_command* cmd);
+uint32_t eboot_command_calculate_crc32(const struct eboot_command* cmd);
 void eboot_command_write(struct eboot_command* cmd);
 void eboot_command_clear();
 
