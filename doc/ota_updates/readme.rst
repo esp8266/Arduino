@@ -735,6 +735,40 @@ Update process - memory view
 -  the new sketch is now copied "over" the old one.
 -  the new sketch is started.
 
+RTC memory does not survive a power cut, so before it copies anything,
+eboot keeps the command in flash, in whichever copy of the SDK's Wi-Fi
+settings (the last three sectors of the flash) is not in use, and marks
+each sector there as it writes it. If the power fails during the copy,
+eboot carries it on at the next start, from the first sector not marked.
+This does not cover:
+
+-  a compressed update that is copied over the place it was stored in, a
+   large one on a small flash: once the copy has written there, the
+   compressed data is no longer whole, and the copy cannot be started
+   again;
+-  the bootloader's own sector, rewritten whenever its bytes differ from
+   the update's: when the update carries a different eboot, and also on the
+   first update after a serial upload whose image header esptool changed
+   (``--flash_size detect``, or another flash mode). A power cut between
+   erasing and writing it leaves nothing to start. The update that brings
+   this eboot is still copied by the eboot before it;
+-  the part of a copy past its first 991 sectors (about 3.9 MB).
+
+A serial upload made after such a power cut, before the device has started
+again on its own, leaves the unfinished copy in flash. At the next start,
+eboot checks that the last sector it had copied still holds what it wrote
+there. If the upload changed that sector, eboot drops the copy and the
+upload starts. If the upload ends below that sector, eboot finishes the
+copy above the upload, and the upload still starts. eboot cannot tell the
+upload from the update where that sector holds the same bytes in both:
+when the cut came before the copy had written past the bootloader's
+sector, or when the upload matches the update there (the firmware the
+update replaced, uploaded again, or a nearly identical build). The device
+may then start the update, the upload or, rarely, a mix of the two. To be
+sure, erase the flash with that upload:
+"Erase Flash: Sketch + WiFi Settings" in the IDE (when the build is for the
+chip's full size), or "All Flash" (``esptool.py erase_flash``).
+
 By default, OTA filesystem updates overwrite the target flash directly. This can lead to the file system being corrupted if there is a power outage during the update process. In order to use the same two step process that is used for OTA application firmware updates, set the `ATOMIC_FS_UPDATE` flag. Note that you will need to have enough unused space for the new filesystem image to be stored, hence is why this is not the default behaviour.
 
 .. figure:: update_memory_copy.png
