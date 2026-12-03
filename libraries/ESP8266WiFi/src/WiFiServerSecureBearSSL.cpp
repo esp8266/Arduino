@@ -109,7 +109,7 @@ WiFiClientSecure WiFiServerSecure::accept() {
 bool WiFiServerSecure::setSSLVersion(uint32_t min, uint32_t max) {
   if ( ((min != BR_TLS10) && (min != BR_TLS11) && (min != BR_TLS12)) ||
        ((max != BR_TLS10) && (max != BR_TLS11) && (max != BR_TLS12)) ||
-       (max < min) ) {
+       (min < BEARSSL_TLS_MIN_DEFAULT) || (max < min) ) {
     return false; // Invalid options
   }
   _tls_min = min;

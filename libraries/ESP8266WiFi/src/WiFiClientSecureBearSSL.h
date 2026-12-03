@@ -29,6 +29,18 @@
 #include "BearSSLHelpers.h"
 #include "CertStoreBearSSL.h"
 
+#if defined(BEARSSL_SSL_BASIC) && defined(BEARSSL_SSL_AEAD_ONLY)
+#error "BEARSSL_SSL_BASIC and BEARSSL_SSL_AEAD_ONLY select different cipher profiles, define at most one"
+#endif
+
+// Lowest TLS version the cipher profile supports. The AEAD-only profile has no
+// TLS 1.0/1.1 PRF, so it is TLS 1.2 only.
+#ifdef BEARSSL_SSL_AEAD_ONLY
+#define BEARSSL_TLS_MIN_DEFAULT BR_TLS12
+#else
+#define BEARSSL_TLS_MIN_DEFAULT BR_TLS10
+#endif
+
 namespace BearSSL {
 
 class WiFiClientSecureCtx : public WiFiClient {
@@ -136,7 +148,7 @@ class WiFiClientSecureCtx : public WiFiClient {
 
     // Limit the TLS versions BearSSL will connect with.  Default is
     // BR_TLS10...BR_TLS12
-    bool setSSLVersion(uint32_t min = BR_TLS10, uint32_t max = BR_TLS12);
+    bool setSSLVersion(uint32_t min = BEARSSL_TLS_MIN_DEFAULT, uint32_t max = BR_TLS12);
 
     // peek buffer API is present
     virtual bool hasPeekBufferAPI () const override { return true; }
@@ -354,7 +366,7 @@ class WiFiClientSecure : public WiFiClient {
 
     // Limit the TLS versions BearSSL will connect with.  Default is
     // BR_TLS10...BR_TLS12. Allowed values are: BR_TLS10, BR_TLS11, BR_TLS12
-    bool setSSLVersion(uint32_t min = BR_TLS10, uint32_t max = BR_TLS12) { return _ctx->setSSLVersion(min, max); };
+    bool setSSLVersion(uint32_t min = BEARSSL_TLS_MIN_DEFAULT, uint32_t max = BR_TLS12) { return _ctx->setSSLVersion(min, max); };
 
     // Check for Maximum Fragment Length support for given len before connection (possibly insecure)
     static bool probeMaxFragmentLength(IPAddress ip, uint16_t port, uint16_t len);

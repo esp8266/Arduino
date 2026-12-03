@@ -229,3 +229,14 @@ setSSLVersion(uint32_t min, uint32_t max)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Valid values for min and max are `BR_TLS10`, `BR_TLS11`, `BR_TLS12`.  Min and max may be set to the same value if only a single TLS version is desired.
+
+Build-time Cipher Profiles
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`setCiphers()` and `setSSLVersion()` change what is offered on the wire, but every algorithm BearSSL supports is still linked in.  The "SSL Support" menu of the IDE (or a build flag elsewhere) selects which ones are built at all:
+
+* All SSL ciphers (default): every suite BearSSL implements, TLS 1.0 to 1.2.
+* Basic SSL ciphers (`-DBEARSSL_SSL_BASIC`): RSA key exchange with AES-CBC only, no elliptic curves.
+* TLS 1.2 ECDHE+AEAD ciphers only (`-DBEARSSL_SSL_AEAD_ONLY`): TLS 1.2 with ECDHE key exchange and ChaCha20-Poly1305 or AES-GCM only.  CBC, CCM, 3DES, static ECDH and RSA key exchange are left out, as are the TLS 1.0/1.1 PRF and the MD5, SHA-1 and SHA-224 hashes, so these are neither offered nor accepted in signatures or certificates.  `setSSLVersion()` refuses a minimum below `BR_TLS12` and `setCiphersLessSecure()` returns `false`.  Servers that only support older suites or SHA-1 signed certificates cannot be reached with this profile.
+
+The two flags are mutually exclusive.
