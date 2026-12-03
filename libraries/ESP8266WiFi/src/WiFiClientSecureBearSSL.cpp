@@ -90,7 +90,7 @@ void WiFiClientSecureCtx::_clear() {
   _session = nullptr;
   _cipher_list = nullptr;
   _cipher_cnt = 0;
-  _tls_min = BR_TLS10;
+  _tls_min = BEARSSL_TLS_MIN_DEFAULT;
   _tls_max = BR_TLS12;
 }
 
@@ -825,6 +825,14 @@ extern "C" {
    *    strong enough, and AES-256 is 40% more expensive).
    */
   static const uint16_t suites_P[] PROGMEM = {
+#ifdef BEARSSL_SSL_AEAD_ONLY
+    BR_TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,
+    BR_TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256,
+    BR_TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,
+    BR_TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
+    BR_TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,
+    BR_TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+#else
 #ifndef BEARSSL_SSL_BASIC
     BR_TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,
     BR_TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256,
@@ -874,10 +882,16 @@ extern "C" {
     BR_TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA,
     BR_TLS_RSA_WITH_3DES_EDE_CBC_SHA
 #endif
+#endif
   };
 #ifndef BEARSSL_SSL_BASIC
   // Server w/EC has one set, not possible with basic SSL config
   static const uint16_t suites_server_ec_P [] PROGMEM = {
+#ifdef BEARSSL_SSL_AEAD_ONLY
+    BR_TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,
+    BR_TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,
+    BR_TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+#else
     BR_TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256,
     BR_TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256,
     BR_TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384,
@@ -904,10 +918,16 @@ extern "C" {
     BR_TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA,
     BR_TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA,
     BR_TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA
+#endif
   };
 #endif
 
   static const uint16_t suites_server_rsa_P[] PROGMEM = {
+#ifdef BEARSSL_SSL_AEAD_ONLY
+    BR_TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256,
+    BR_TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
+    BR_TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+#else
 #ifndef BEARSSL_SSL_BASIC
     BR_TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256,
     BR_TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,
@@ -931,30 +951,37 @@ extern "C" {
     BR_TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA,
     BR_TLS_RSA_WITH_3DES_EDE_CBC_SHA
 #endif
+#endif
   };
 
 
+#ifndef BEARSSL_SSL_AEAD_ONLY
   // For apps which want to use less secure but faster ciphers, only
   static const uint16_t faster_suites_P[] PROGMEM = {
     BR_TLS_RSA_WITH_AES_256_CBC_SHA256,
     BR_TLS_RSA_WITH_AES_128_CBC_SHA256,
     BR_TLS_RSA_WITH_AES_256_CBC_SHA,
     BR_TLS_RSA_WITH_AES_128_CBC_SHA };
+#endif
 
   // Install hashes into the SSL engine
   static void br_ssl_client_install_hashes(br_ssl_engine_context *eng) {
+#ifndef BEARSSL_SSL_AEAD_ONLY
     br_ssl_engine_set_hash(eng, br_md5_ID, &br_md5_vtable);
     br_ssl_engine_set_hash(eng, br_sha1_ID, &br_sha1_vtable);
     br_ssl_engine_set_hash(eng, br_sha224_ID, &br_sha224_vtable);
+#endif
     br_ssl_engine_set_hash(eng, br_sha256_ID, &br_sha256_vtable);
     br_ssl_engine_set_hash(eng, br_sha384_ID, &br_sha384_vtable);
     br_ssl_engine_set_hash(eng, br_sha512_ID, &br_sha512_vtable);
   }
 
   static void br_x509_minimal_install_hashes(br_x509_minimal_context *x509) {
+#ifndef BEARSSL_SSL_AEAD_ONLY
     br_x509_minimal_set_hash(x509, br_md5_ID, &br_md5_vtable);
     br_x509_minimal_set_hash(x509, br_sha1_ID, &br_sha1_vtable);
     br_x509_minimal_set_hash(x509, br_sha224_ID, &br_sha224_vtable);
+#endif
     br_x509_minimal_set_hash(x509, br_sha256_ID, &br_sha256_vtable);
     br_x509_minimal_set_hash(x509, br_sha384_ID, &br_sha384_vtable);
     br_x509_minimal_set_hash(x509, br_sha512_ID, &br_sha512_vtable);
@@ -966,22 +993,30 @@ extern "C" {
     memcpy_P(suites, cipher_list, cipher_cnt * sizeof(cipher_list[0]));
     br_ssl_client_zero(cc);
     br_ssl_engine_add_flags(&cc->eng, BR_OPT_NO_RENEGOTIATION);  // forbid SSL renegotiation, as we free the Private Key after handshake
-    br_ssl_engine_set_versions(&cc->eng, BR_TLS10, BR_TLS12);
+    br_ssl_engine_set_versions(&cc->eng, BEARSSL_TLS_MIN_DEFAULT, BR_TLS12);
     br_ssl_engine_set_suites(&cc->eng, suites, (sizeof suites) / (sizeof suites[0]));
+#ifndef BEARSSL_SSL_AEAD_ONLY
     br_ssl_client_set_default_rsapub(cc);
+#endif
     br_ssl_engine_set_default_rsavrfy(&cc->eng);
 #ifndef BEARSSL_SSL_BASIC
     br_ssl_engine_set_default_ecdsa(&cc->eng);
 #endif
     br_ssl_client_install_hashes(&cc->eng);
+#ifndef BEARSSL_SSL_AEAD_ONLY
     br_ssl_engine_set_prf10(&cc->eng, &br_tls10_prf);
+#endif
     br_ssl_engine_set_prf_sha256(&cc->eng, &br_tls12_sha256_prf);
     br_ssl_engine_set_prf_sha384(&cc->eng, &br_tls12_sha384_prf);
+#ifndef BEARSSL_SSL_AEAD_ONLY
     br_ssl_engine_set_default_aes_cbc(&cc->eng);
+#endif
 #ifndef BEARSSL_SSL_BASIC
     br_ssl_engine_set_default_aes_gcm(&cc->eng);
+#ifndef BEARSSL_SSL_AEAD_ONLY
     br_ssl_engine_set_default_aes_ccm(&cc->eng);
     br_ssl_engine_set_default_des_cbc(&cc->eng);
+#endif
     br_ssl_engine_set_default_chapol(&cc->eng);
 #endif
   }
@@ -992,21 +1027,29 @@ extern "C" {
     memcpy_P(suites, cipher_list, cipher_cnt * sizeof(cipher_list[0]));
     br_ssl_server_zero(cc);
     br_ssl_engine_add_flags(&cc->eng, BR_OPT_NO_RENEGOTIATION);  // forbid SSL renegotiation, as we free the Private Key after handshake
-    br_ssl_engine_set_versions(&cc->eng, BR_TLS10, BR_TLS12);
+    br_ssl_engine_set_versions(&cc->eng, BEARSSL_TLS_MIN_DEFAULT, BR_TLS12);
     br_ssl_engine_set_suites(&cc->eng, suites, (sizeof suites) / (sizeof suites[0]));
 #ifndef BEARSSL_SSL_BASIC
     br_ssl_engine_set_default_ec(&cc->eng);
 #endif
 
     br_ssl_client_install_hashes(&cc->eng);
+#ifndef BEARSSL_SSL_AEAD_ONLY
     br_ssl_engine_set_prf10(&cc->eng, &br_tls10_prf);
+#endif
     br_ssl_engine_set_prf_sha256(&cc->eng, &br_tls12_sha256_prf);
     br_ssl_engine_set_prf_sha384(&cc->eng, &br_tls12_sha384_prf);
+#ifndef BEARSSL_SSL_AEAD_ONLY
     br_ssl_engine_set_default_aes_cbc(&cc->eng);
+#endif
 #ifndef BEARSSL_SSL_BASIC
+#ifndef BEARSSL_SSL_AEAD_ONLY
     br_ssl_engine_set_default_aes_ccm(&cc->eng);
+#endif
     br_ssl_engine_set_default_aes_gcm(&cc->eng);
+#ifndef BEARSSL_SSL_AEAD_ONLY
     br_ssl_engine_set_default_des_cbc(&cc->eng);
+#endif
     br_ssl_engine_set_default_chapol(&cc->eng);
 #endif
   }
@@ -1027,7 +1070,12 @@ bool WiFiClientSecureCtx::setCiphers(const uint16_t *cipherAry, int cipherCount)
 }
 
 bool WiFiClientSecureCtx::setCiphersLessSecure() {
+#ifdef BEARSSL_SSL_AEAD_ONLY
+  DEBUG_BSSL("setCiphersLessSecure: the RSA/CBC suites are not built in with BEARSSL_SSL_AEAD_ONLY\n");
+  return false;
+#else
   return setCiphers(faster_suites_P, sizeof(faster_suites_P)/sizeof(faster_suites_P[0]));
+#endif
 }
 
 bool WiFiClientSecureCtx::setCiphers(const std::vector<uint16_t>& list) {
@@ -1037,7 +1085,7 @@ bool WiFiClientSecureCtx::setCiphers(const std::vector<uint16_t>& list) {
 bool WiFiClientSecureCtx::setSSLVersion(uint32_t min, uint32_t max) {
   if ( ((min != BR_TLS10) && (min != BR_TLS11) && (min != BR_TLS12)) ||
        ((max != BR_TLS10) && (max != BR_TLS11) && (max != BR_TLS12)) ||
-       (max < min) ) {
+       (min < BEARSSL_TLS_MIN_DEFAULT) || (max < min) ) {
     return false; // Invalid options
   }
   _tls_min = min;

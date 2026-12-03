@@ -69,6 +69,8 @@ generic.menu.ssl.all=All SSL ciphers (most compatible)
 generic.menu.ssl.all.build.sslflags=
 generic.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 generic.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+generic.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+generic.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 generic.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 generic.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 generic.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -542,6 +544,8 @@ esp8285.menu.ssl.all=All SSL ciphers (most compatible)
 esp8285.menu.ssl.all.build.sslflags=
 esp8285.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 esp8285.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+esp8285.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+esp8285.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 esp8285.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 esp8285.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 esp8285.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -899,6 +903,8 @@ gen4iod.menu.ssl.all=All SSL ciphers (most compatible)
 gen4iod.menu.ssl.all.build.sslflags=
 gen4iod.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 gen4iod.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+gen4iod.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+gen4iod.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 gen4iod.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 gen4iod.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 gen4iod.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -1177,6 +1183,8 @@ huzzah.menu.ssl.all=All SSL ciphers (most compatible)
 huzzah.menu.ssl.all.build.sslflags=
 huzzah.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 huzzah.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+huzzah.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+huzzah.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 huzzah.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 huzzah.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 huzzah.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -1400,6 +1408,8 @@ wifi_slot.menu.ssl.all=All SSL ciphers (most compatible)
 wifi_slot.menu.ssl.all.build.sslflags=
 wifi_slot.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 wifi_slot.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+wifi_slot.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+wifi_slot.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 wifi_slot.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 wifi_slot.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 wifi_slot.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -1729,6 +1739,8 @@ arduino-esp8266.menu.ssl.all=All SSL ciphers (most compatible)
 arduino-esp8266.menu.ssl.all.build.sslflags=
 arduino-esp8266.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 arduino-esp8266.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+arduino-esp8266.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+arduino-esp8266.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 arduino-esp8266.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 arduino-esp8266.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 arduino-esp8266.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -1953,6 +1965,8 @@ espmxdevkit.menu.ssl.all=All SSL ciphers (most compatible)
 espmxdevkit.menu.ssl.all.build.sslflags=
 espmxdevkit.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 espmxdevkit.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+espmxdevkit.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+espmxdevkit.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 espmxdevkit.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 espmxdevkit.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 espmxdevkit.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -2209,6 +2223,8 @@ oak.menu.ssl.all=All SSL ciphers (most compatible)
 oak.menu.ssl.all.build.sslflags=
 oak.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 oak.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+oak.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+oak.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 oak.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 oak.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 oak.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -2441,6 +2457,8 @@ espduino.menu.ssl.all=All SSL ciphers (most compatible)
 espduino.menu.ssl.all.build.sslflags=
 espduino.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 espduino.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+espduino.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+espduino.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 espduino.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 espduino.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 espduino.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -2663,6 +2681,8 @@ espectro.menu.ssl.all=All SSL ciphers (most compatible)
 espectro.menu.ssl.all.build.sslflags=
 espectro.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 espectro.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+espectro.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+espectro.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 espectro.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 espectro.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 espectro.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -2886,6 +2906,8 @@ espino.menu.ssl.all=All SSL ciphers (most compatible)
 espino.menu.ssl.all.build.sslflags=
 espino.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 espino.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+espino.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+espino.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 espino.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 espino.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 espino.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -3112,6 +3134,8 @@ espresso_lite_v1.menu.ssl.all=All SSL ciphers (most compatible)
 espresso_lite_v1.menu.ssl.all.build.sslflags=
 espresso_lite_v1.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 espresso_lite_v1.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+espresso_lite_v1.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+espresso_lite_v1.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 espresso_lite_v1.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 espresso_lite_v1.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 espresso_lite_v1.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -3338,6 +3362,8 @@ espresso_lite_v2.menu.ssl.all=All SSL ciphers (most compatible)
 espresso_lite_v2.menu.ssl.all.build.sslflags=
 espresso_lite_v2.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 espresso_lite_v2.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+espresso_lite_v2.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+espresso_lite_v2.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 espresso_lite_v2.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 espresso_lite_v2.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 espresso_lite_v2.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -3573,6 +3599,8 @@ sonoff.menu.ssl.all=All SSL ciphers (most compatible)
 sonoff.menu.ssl.all.build.sslflags=
 sonoff.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 sonoff.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+sonoff.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+sonoff.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 sonoff.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 sonoff.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 sonoff.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -3828,6 +3856,8 @@ inventone.menu.ssl.all=All SSL ciphers (most compatible)
 inventone.menu.ssl.all.build.sslflags=
 inventone.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 inventone.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+inventone.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+inventone.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 inventone.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 inventone.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 inventone.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -4051,6 +4081,8 @@ d1_wroom_02.menu.ssl.all=All SSL ciphers (most compatible)
 d1_wroom_02.menu.ssl.all.build.sslflags=
 d1_wroom_02.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 d1_wroom_02.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+d1_wroom_02.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+d1_wroom_02.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 d1_wroom_02.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 d1_wroom_02.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 d1_wroom_02.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -4290,6 +4322,8 @@ d1_mini.menu.ssl.all=All SSL ciphers (most compatible)
 d1_mini.menu.ssl.all.build.sslflags=
 d1_mini.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 d1_mini.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+d1_mini.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+d1_mini.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 d1_mini.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 d1_mini.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 d1_mini.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -4513,6 +4547,8 @@ d1_mini_clone.menu.ssl.all=All SSL ciphers (most compatible)
 d1_mini_clone.menu.ssl.all.build.sslflags=
 d1_mini_clone.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 d1_mini_clone.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+d1_mini_clone.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+d1_mini_clone.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 d1_mini_clone.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 d1_mini_clone.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 d1_mini_clone.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -4753,6 +4789,8 @@ d1_mini_lite.menu.ssl.all=All SSL ciphers (most compatible)
 d1_mini_lite.menu.ssl.all.build.sslflags=
 d1_mini_lite.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 d1_mini_lite.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+d1_mini_lite.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+d1_mini_lite.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 d1_mini_lite.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 d1_mini_lite.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 d1_mini_lite.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -5008,6 +5046,8 @@ d1_mini_pro.menu.ssl.all=All SSL ciphers (most compatible)
 d1_mini_pro.menu.ssl.all.build.sslflags=
 d1_mini_pro.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 d1_mini_pro.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+d1_mini_pro.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+d1_mini_pro.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 d1_mini_pro.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 d1_mini_pro.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 d1_mini_pro.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -5223,6 +5263,8 @@ d1.menu.ssl.all=All SSL ciphers (most compatible)
 d1.menu.ssl.all.build.sslflags=
 d1.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 d1.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+d1.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+d1.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 d1.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 d1.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 d1.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -5446,6 +5488,8 @@ agruminolemon.menu.ssl.all=All SSL ciphers (most compatible)
 agruminolemon.menu.ssl.all.build.sslflags=
 agruminolemon.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 agruminolemon.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+agruminolemon.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+agruminolemon.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 agruminolemon.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 agruminolemon.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 agruminolemon.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -5685,6 +5729,8 @@ mercury.menu.ssl.all=All SSL ciphers (most compatible)
 mercury.menu.ssl.all.build.sslflags=
 mercury.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 mercury.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+mercury.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+mercury.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 mercury.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 mercury.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 mercury.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -5908,6 +5954,8 @@ nodemcu.menu.ssl.all=All SSL ciphers (most compatible)
 nodemcu.menu.ssl.all.build.sslflags=
 nodemcu.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 nodemcu.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+nodemcu.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+nodemcu.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 nodemcu.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 nodemcu.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 nodemcu.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -6131,6 +6179,8 @@ nodemcuv2.menu.ssl.all=All SSL ciphers (most compatible)
 nodemcuv2.menu.ssl.all.build.sslflags=
 nodemcuv2.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 nodemcuv2.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+nodemcuv2.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+nodemcuv2.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 nodemcuv2.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 nodemcuv2.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 nodemcuv2.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -6358,6 +6408,8 @@ modwifi.menu.ssl.all=All SSL ciphers (most compatible)
 modwifi.menu.ssl.all.build.sslflags=
 modwifi.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 modwifi.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+modwifi.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+modwifi.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 modwifi.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 modwifi.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 modwifi.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -6612,6 +6664,8 @@ phoenix_v1.menu.ssl.all=All SSL ciphers (most compatible)
 phoenix_v1.menu.ssl.all.build.sslflags=
 phoenix_v1.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 phoenix_v1.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+phoenix_v1.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+phoenix_v1.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 phoenix_v1.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 phoenix_v1.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 phoenix_v1.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -6838,6 +6892,8 @@ phoenix_v2.menu.ssl.all=All SSL ciphers (most compatible)
 phoenix_v2.menu.ssl.all.build.sslflags=
 phoenix_v2.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 phoenix_v2.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+phoenix_v2.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+phoenix_v2.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 phoenix_v2.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 phoenix_v2.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 phoenix_v2.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -7064,6 +7120,8 @@ eduinowifi.menu.ssl.all=All SSL ciphers (most compatible)
 eduinowifi.menu.ssl.all.build.sslflags=
 eduinowifi.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 eduinowifi.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+eduinowifi.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+eduinowifi.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 eduinowifi.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 eduinowifi.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 eduinowifi.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -7287,6 +7345,8 @@ wiolink.menu.ssl.all=All SSL ciphers (most compatible)
 wiolink.menu.ssl.all.build.sslflags=
 wiolink.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 wiolink.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+wiolink.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+wiolink.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 wiolink.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 wiolink.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 wiolink.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -7510,6 +7570,8 @@ blynk.menu.ssl.all=All SSL ciphers (most compatible)
 blynk.menu.ssl.all.build.sslflags=
 blynk.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 blynk.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+blynk.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+blynk.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 blynk.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 blynk.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 blynk.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -7733,6 +7795,8 @@ thing.menu.ssl.all=All SSL ciphers (most compatible)
 thing.menu.ssl.all.build.sslflags=
 thing.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 thing.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+thing.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+thing.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 thing.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 thing.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 thing.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -7956,6 +8020,8 @@ thingdev.menu.ssl.all=All SSL ciphers (most compatible)
 thingdev.menu.ssl.all.build.sslflags=
 thingdev.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 thingdev.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+thingdev.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+thingdev.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 thingdev.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 thingdev.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 thingdev.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -8179,6 +8245,8 @@ esp210.menu.ssl.all=All SSL ciphers (most compatible)
 esp210.menu.ssl.all.build.sslflags=
 esp210.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 esp210.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+esp210.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+esp210.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 esp210.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 esp210.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 esp210.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -8402,6 +8470,8 @@ espinotee.menu.ssl.all=All SSL ciphers (most compatible)
 espinotee.menu.ssl.all.build.sslflags=
 espinotee.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 espinotee.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+espinotee.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+espinotee.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 espinotee.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 espinotee.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 espinotee.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -8625,6 +8695,8 @@ wifi_kit_8.menu.ssl.all=All SSL ciphers (most compatible)
 wifi_kit_8.menu.ssl.all.build.sslflags=
 wifi_kit_8.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 wifi_kit_8.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+wifi_kit_8.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+wifi_kit_8.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 wifi_kit_8.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 wifi_kit_8.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 wifi_kit_8.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -8848,6 +8920,8 @@ wifiduino.menu.ssl.all=All SSL ciphers (most compatible)
 wifiduino.menu.ssl.all.build.sslflags=
 wifiduino.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 wifiduino.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+wifiduino.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+wifiduino.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 wifiduino.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 wifiduino.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 wifiduino.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -9088,6 +9162,8 @@ wifinfo.menu.ssl.all=All SSL ciphers (most compatible)
 wifinfo.menu.ssl.all.build.sslflags=
 wifinfo.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 wifinfo.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+wifinfo.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+wifinfo.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 wifinfo.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 wifinfo.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 wifinfo.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)
@@ -9350,6 +9426,8 @@ cw01.menu.ssl.all=All SSL ciphers (most compatible)
 cw01.menu.ssl.all.build.sslflags=
 cw01.menu.ssl.basic=Basic SSL ciphers (lower ROM use)
 cw01.menu.ssl.basic.build.sslflags=-DBEARSSL_SSL_BASIC
+cw01.menu.ssl.aead=TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)
+cw01.menu.ssl.aead.build.sslflags=-DBEARSSL_SSL_AEAD_ONLY
 cw01.menu.mmu.3232=32KB cache + 32KB IRAM (balanced)
 cw01.menu.mmu.3232.build.mmuflags=-DMMU_IRAM_SIZE=0x8000 -DMMU_ICACHE_SIZE=0x8000
 cw01.menu.mmu.4816=16KB cache + 48KB IRAM (IRAM)

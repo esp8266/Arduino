@@ -62,7 +62,7 @@ class WiFiServerSecure : public WiFiServer {
 
     // Limit the TLS versions BearSSL will connect with.  Default is
     // BR_TLS10...BR_TLS12
-    bool setSSLVersion(uint32_t min = BR_TLS10, uint32_t max = BR_TLS12);
+    bool setSSLVersion(uint32_t min = BEARSSL_TLS_MIN_DEFAULT, uint32_t max = BR_TLS12);
 
     // If awaiting connection available and authenticated (i.e. client cert), return it.
     WiFiClientSecure accept(); // https://www.arduino.cc/en/Reference/EthernetServerAccept
@@ -82,7 +82,7 @@ class WiFiServerSecure : public WiFiServer {
     ServerSessions *_cache = nullptr;
 
     // TLS ciphers allowed
-    uint32_t _tls_min = BR_TLS10;
+    uint32_t _tls_min = BEARSSL_TLS_MIN_DEFAULT;
     uint32_t _tls_max = BR_TLS12;
 };
 

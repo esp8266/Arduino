@@ -1298,6 +1298,8 @@ macros = {
         ( '.menu.ssl.all.build.sslflags', ''),
         ( '.menu.ssl.basic', 'Basic SSL ciphers (lower ROM use)' ),
         ( '.menu.ssl.basic.build.sslflags', '-DBEARSSL_SSL_BASIC'),
+        ( '.menu.ssl.aead', 'TLS 1.2 ECDHE+AEAD ciphers only (lower ROM use)' ),
+        ( '.menu.ssl.aead.build.sslflags', '-DBEARSSL_SSL_AEAD_ONLY'),
         ]),
 
     ####################### mmu
