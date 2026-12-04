@@ -138,8 +138,12 @@ namespace MDNSImplementation
             };
             for (const ip_addr_t& toMulticastAddress : toMulticastAddresses)
             {
+#if defined(MDNS_IP6_SUPPORT) || defined(MDNS_IP6_RESPONDER)
                 if (IP_IS_V4(&toMulticastAddress) ? !IPAddress(pNetIf->ip_addr).isSet()
                                                   : !_ip6AddressCount(pNetIf))
+#else
+                if (!IPAddress(pNetIf->ip_addr).isSet())
+#endif
                 {
                     continue;  // No address of this family to send from
                 }

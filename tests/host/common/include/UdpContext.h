@@ -220,7 +220,7 @@ public:
         return size;
     }
 
-    err_t trySend(ip_addr_t* addr = 0, uint16_t port = 0, bool keepBuffer = true)
+    err_t trySend(const ip_addr_t* addr = 0, uint16_t port = 0, bool keepBuffer = true)
     {
         uint32_t dst     = addr ? addr->addr : _dst.addr;
         uint16_t dstport = port ?: _dstport;
@@ -237,12 +237,12 @@ public:
         _outbufsize = 0;
     }
 
-    bool send(ip_addr_t* addr = 0, uint16_t port = 0)
+    bool send(const ip_addr_t* addr = 0, uint16_t port = 0)
     {
         return trySend(addr, port, false) == ERR_OK;
     }
 
-    bool sendTimeout(ip_addr_t* addr, uint16_t port,
+    bool sendTimeout(const ip_addr_t* addr, uint16_t port,
                      esp8266::polledTimeout::oneShotFastMs::timeType timeoutMs)
     {
         err_t                                 err;
