@@ -88,7 +88,7 @@ namespace MDNSImplementation
             IPAddress ipRemote;
             ipRemote = m_pUDPContext->getRemoteAddress();
             bResult  = ((_prepareMDNSMessage(p_rSendParameter, m_pUDPContext->getInputNetif()))
-                       && (m_pUDPContext->sendTimeout(ipRemote, m_pUDPContext->getRemotePort(),
+                        && (m_pUDPContext->sendTimeout(ipRemote, m_pUDPContext->getRemotePort(),
                                                        MDNS_UDPCONTEXT_TIMEOUT)));
         }
         else  // Multicast response
