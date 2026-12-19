@@ -43,6 +43,10 @@ public:
     {
         return _bodyAttempted;
     }
+    size_t attempts() const
+    {
+        return _attempted;
+    }
 
     using Print::write;
     size_t write(uint8_t b) override
@@ -53,6 +57,9 @@ public:
     {
         if (size == 4 && memcmp(buffer, "BODY", 4) == 0)
             _bodyAttempted = true;
+        // Count bytes offered by the server, even those the client refused.
+        // A truncated response must not offer any more bytes afterwards.
+        _attempted += size;
 
         const size_t room = _limit > _response.length() ? _limit - _response.length() : 0;
         if (size > room)
@@ -113,6 +120,7 @@ private:
     String _response;
     bool   _stopped       = false;
     bool   _bodyAttempted = false;
+    size_t _attempted     = 0;
 };
 
 struct FakeServer
@@ -128,6 +136,16 @@ struct FakeServer
         return false;
     }
     void close() { }
+};
+
+// Exposes the finalisation step that handleClient() normally calls after a response.
+struct TestServer: public esp8266webserver::ESP8266WebServerTemplate<FakeServer>
+{
+    using ESP8266WebServerTemplate::ESP8266WebServerTemplate;
+    void finalizeResponse()
+    {
+        _finalizeResponse();
+    }
 };
 
 }  // namespace
@@ -160,4 +178,22 @@ TEST_CASE("ESP8266WebServer::send stops the connection when the header is short-
     REQUIRE(response.indexOf("\r\n\r\n") < 0);
     REQUIRE_FALSE(server.client().bodyAttempted());
     REQUIRE(server.client().stopped());
+}
+
+TEST_CASE("ESP8266WebServer::send leaves no chunk terminator after a short header",
+          "[ESP8266WebServer]")
+{
+    TestServer server(80);
+    server.client().limit(8);
+    server.setContentLength(CONTENT_LENGTH_UNKNOWN);
+    server.send(200, "text/plain", String(""));
+
+    const size_t offered = server.client().attempts();
+    server.finalizeResponse();  // handleClient() would call this after the response
+
+    REQUIRE(server.client().response().length() == 8);
+    REQUIRE(server.client().response().indexOf("\r\n\r\n") < 0);
+    REQUIRE_FALSE(server.client().bodyAttempted());
+    REQUIRE(server.client().stopped());
+    REQUIRE(server.client().attempts() == offered);  // no "0\r\n\r\n" appended
 }
