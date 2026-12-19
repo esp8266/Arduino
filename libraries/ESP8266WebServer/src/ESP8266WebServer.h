@@ -67,6 +67,10 @@ enum HTTPAuthMethod { BASIC_AUTH, DIGEST_AUTH };
 #define CONTENT_LENGTH_UNKNOWN ((size_t) -1)
 #define CONTENT_LENGTH_NOT_SET ((size_t) -2)
 
+#ifndef WEBSERVER_DIGEST_NONCE_TTL
+#define WEBSERVER_DIGEST_NONCE_TTL 300000  // ms a signed digest nonce stays valid; 0 disables expiry
+#endif
+
 typedef struct {
   HTTPUploadStatus status;
   String  filename;
@@ -327,7 +331,22 @@ protected:
 
   void _streamFileCore(const size_t fileSize, const String & fileName, const String & contentType);
 
-  static String _getRandomHexString();
+  static constexpr size_t DIGEST_NONCE_TS_LEN = 4;
+  static constexpr size_t DIGEST_NONCE_RND_LEN = 4;
+  static constexpr size_t DIGEST_NONCE_MAC_LEN = 8;
+  static constexpr size_t DIGEST_NONCE_BIN_LEN = DIGEST_NONCE_TS_LEN + DIGEST_NONCE_RND_LEN + DIGEST_NONCE_MAC_LEN;
+  static constexpr size_t DIGEST_NONCE_HEX_LEN = DIGEST_NONCE_BIN_LEN * 2;
+  static constexpr size_t DIGEST_SECRET_LEN = 16;
+
+  static String _digestBytesToHex(const uint8_t* data, size_t len);
+  static int _digestHexNibble(char c);
+  static void _digestPutBe32(uint8_t* out, uint32_t value);
+  static uint32_t _digestGetBe32(const uint8_t* in);
+  static void _hmacMd5(const uint8_t* key, size_t keyLen, const uint8_t* data, size_t dataLen, uint8_t* out);
+  void _ensureDigestAuthMaterial();
+  String _makeDigestNonce();
+  String _makeDigestNonce(uint32_t issueTime);
+  bool _isDigestNonceValid(const String& nonce);
   // for extracting Auth parameters
   String _extractParam(String& authReq,const String& param,const char delimit = '"') const;
 
@@ -340,6 +359,7 @@ protected:
   ClientType  _currentClient;
   HTTPMethod  _currentMethod = HTTP_ANY;
   String      _currentUri;
+  String      _currentRequestTarget;  // full request target, including any query string
   uint8_t     _currentVersion = 0;
   HTTPClientStatus _currentStatus = HC_NONE;
   unsigned long _statusChange = 0;
@@ -366,9 +386,11 @@ protected:
   bool             _corsEnabled = false;
   bool             _keepAlive = false;
 
-  String           _snonce;  // Store noance and opaque for future comparison
-  String           _sopaque;
-  String           _srealm;  // Store the Auth realm between Calls
+  String           _sopaque;  // Digest opaque derived from the per-boot secret
+  String           _srealm;   // Store the Auth realm between Calls
+  uint8_t          _digestSecret[DIGEST_SECRET_LEN] = {};
+  bool             _digestSecretReady = false;
+  bool             _digestNonceStale = false;
 
   HookFunction     _hook;
 };

@@ -139,6 +139,7 @@ CORE_CPP_FILES := \
 	) \
 	$(abspath $(LIBRARIES_PATH)/SDFS/src/SDFS.cpp) \
 	$(abspath $(LIBRARIES_PATH)/SD/src/SD.cpp) \
+	$(abspath $(LIBRARIES_PATH)/ESP8266WebServer/src/detail/mimetable.cpp) \
 
 CORE_C_FILES := \
 	$(addprefix $(abspath $(LIBRARIES_PATH))/,\
@@ -205,6 +206,7 @@ TEST_CPP_FILES := \
 	core/test_string.cpp \
 	core/test_PolledTimeout.cpp \
 	core/test_Print.cpp \
+	core/test_ESP8266WebServerDigest.cpp \
 	core/test_Updater.cpp
 
 PREINCLUDES := \
