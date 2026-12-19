@@ -155,7 +155,9 @@ bool ESP8266WebServerTemplate<ServerType>::authenticateDigest(const String& user
         authReq = "";
         return false;
       }
-      if((_opaque != _sopaque) || (_nonce != _snonce) || (_realm != _srealm)) {
+      // RFC 7616 binds the digest "uri" to the full request-target, including
+      // any query string.
+      if(_uri != _currentRequestTarget) {
         authReq = "";
         return false;
       }
@@ -191,10 +193,20 @@ bool ESP8266WebServerTemplate<ServerType>::authenticateDigest(const String& user
       md5.calculate();
       String _responsecheck = md5.toString();
       DBGWS("The Proper response=%s\n", _responsecheck.c_str());
-      if(_response == _responsecheck){
+      if(!_response.equalsConstantTime(_responsecheck)) {
+        authReq = "";
+        return false;
+      }
+      // The response is correct for the presented nonce.  Accept it only while
+      // the nonce is intact and fresh; otherwise flag the challenge as stale so
+      // the client retries silently instead of prompting for credentials again.
+      if(_isDigestNonceValid(_nonce) && _opaque.equalsConstantTime(_sopaque) && _realm.equalsConstantTime(_srealm)) {
         authReq = "";
         return true;
       }
+      _digestNonceStale = true;
+      authReq = "";
+      return false;
     }
     authReq = "";
   }
@@ -202,13 +214,160 @@ bool ESP8266WebServerTemplate<ServerType>::authenticateDigest(const String& user
 }
 
 template <typename ServerType>
-String ESP8266WebServerTemplate<ServerType>::_getRandomHexString() {
-  char buffer[33];  // buffer to hold 32 Hex Digit + /0
-  int i;
-  for(i = 0; i < 4; i++) {
-    sprintf (buffer + (i*8), "%08x", RANDOM_REG32);
+String ESP8266WebServerTemplate<ServerType>::_digestBytesToHex(const uint8_t* data, size_t len) {
+  static const char hex[] = "0123456789abcdef";
+  String out;
+  out.reserve(len * 2);
+  for (size_t i = 0; i < len; ++i) {
+    out += hex[data[i] >> 4];
+    out += hex[data[i] & 0x0f];
   }
-  return String(buffer);
+  return out;
+}
+
+template <typename ServerType>
+int ESP8266WebServerTemplate<ServerType>::_digestHexNibble(char c) {
+  if (c >= '0' && c <= '9') {
+    return c - '0';
+  }
+  if (c >= 'a' && c <= 'f') {
+    return c - 'a' + 10;
+  }
+  if (c >= 'A' && c <= 'F') {
+    return c - 'A' + 10;
+  }
+  return -1;
+}
+
+template <typename ServerType>
+void ESP8266WebServerTemplate<ServerType>::_digestPutBe32(uint8_t* out, uint32_t value) {
+  out[0] = (uint8_t)(value >> 24);
+  out[1] = (uint8_t)(value >> 16);
+  out[2] = (uint8_t)(value >> 8);
+  out[3] = (uint8_t)value;
+}
+
+template <typename ServerType>
+uint32_t ESP8266WebServerTemplate<ServerType>::_digestGetBe32(const uint8_t* in) {
+  return ((uint32_t)in[0] << 24) | ((uint32_t)in[1] << 16) | ((uint32_t)in[2] << 8) | (uint32_t)in[3];
+}
+
+template <typename ServerType>
+void ESP8266WebServerTemplate<ServerType>::_hmacMd5(const uint8_t* key, size_t keyLen, const uint8_t* data, size_t dataLen, uint8_t* out) {
+  uint8_t normalizedKey[64];
+  memset(normalizedKey, 0, sizeof(normalizedKey));
+  if (keyLen > sizeof(normalizedKey)) {
+    MD5Builder md5;
+    md5.begin();
+    md5.add(key, (uint16_t)keyLen);
+    md5.calculate();
+    md5.getBytes(normalizedKey);
+  } else if (keyLen) {
+    memcpy(normalizedKey, key, keyLen);
+  }
+
+  uint8_t ipad[64];
+  uint8_t opad[64];
+  for (size_t i = 0; i < sizeof(normalizedKey); ++i) {
+    ipad[i] = normalizedKey[i] ^ 0x36;
+    opad[i] = normalizedKey[i] ^ 0x5c;
+  }
+
+  uint8_t inner[16];
+  MD5Builder md5;
+  md5.begin();
+  md5.add(ipad, (uint16_t)sizeof(ipad));
+  md5.add(data, (uint16_t)dataLen);
+  md5.calculate();
+  md5.getBytes(inner);
+
+  md5.begin();
+  md5.add(opad, (uint16_t)sizeof(opad));
+  md5.add(inner, (uint16_t)sizeof(inner));
+  md5.calculate();
+  md5.getBytes(out);
+}
+
+template <typename ServerType>
+void ESP8266WebServerTemplate<ServerType>::_ensureDigestAuthMaterial() {
+  if (_digestSecretReady) {
+    return;
+  }
+
+  for (size_t i = 0; i < sizeof(_digestSecret); i += sizeof(uint32_t)) {
+    uint32_t rnd = (uint32_t)RANDOM_REG32;
+    size_t n = sizeof(_digestSecret) - i;
+    if (n > sizeof(rnd)) {
+      n = sizeof(rnd);
+    }
+    memcpy(_digestSecret + i, &rnd, n);
+  }
+
+  static const char opaqueLabel[] = "ESP8266WebServer-opaque";
+  uint8_t mac[16];
+  _hmacMd5(_digestSecret, sizeof(_digestSecret), (const uint8_t*)opaqueLabel, strlen(opaqueLabel), mac);
+  _sopaque = _digestBytesToHex(mac, DIGEST_NONCE_MAC_LEN);
+  _digestSecretReady = true;
+}
+
+template <typename ServerType>
+String ESP8266WebServerTemplate<ServerType>::_makeDigestNonce() {
+  return _makeDigestNonce((uint32_t)millis());
+}
+
+template <typename ServerType>
+String ESP8266WebServerTemplate<ServerType>::_makeDigestNonce(uint32_t issueTime) {
+  _ensureDigestAuthMaterial();
+
+  uint8_t msg[DIGEST_NONCE_TS_LEN + DIGEST_NONCE_RND_LEN];
+  _digestPutBe32(msg, issueTime);
+  _digestPutBe32(msg + DIGEST_NONCE_TS_LEN, (uint32_t)RANDOM_REG32);
+
+  uint8_t mac[16];
+  _hmacMd5(_digestSecret, sizeof(_digestSecret), msg, sizeof(msg), mac);
+
+  String nonce = _digestBytesToHex(msg, sizeof(msg));
+  nonce += _digestBytesToHex(mac, DIGEST_NONCE_MAC_LEN);
+  return nonce;
+}
+
+template <typename ServerType>
+bool ESP8266WebServerTemplate<ServerType>::_isDigestNonceValid(const String& nonce) {
+  _ensureDigestAuthMaterial();
+
+  if (nonce.length() != DIGEST_NONCE_HEX_LEN) {
+    return false;
+  }
+
+  uint8_t raw[DIGEST_NONCE_BIN_LEN];
+  for (size_t i = 0; i < DIGEST_NONCE_BIN_LEN; ++i) {
+    const int hi = _digestHexNibble(nonce.charAt(i * 2));
+    const int lo = _digestHexNibble(nonce.charAt(i * 2 + 1));
+    if (hi < 0 || lo < 0) {
+      return false;
+    }
+    raw[i] = (uint8_t)((hi << 4) | lo);
+  }
+
+  uint8_t mac[16];
+  _hmacMd5(_digestSecret, sizeof(_digestSecret), raw, DIGEST_NONCE_TS_LEN + DIGEST_NONCE_RND_LEN, mac);
+  uint8_t diff = 0;
+  for (size_t i = 0; i < DIGEST_NONCE_MAC_LEN; ++i) {
+    diff |= mac[i] ^ raw[DIGEST_NONCE_TS_LEN + DIGEST_NONCE_RND_LEN + i];
+  }
+  if (diff != 0) {
+    return false;
+  }
+
+#if WEBSERVER_DIGEST_NONCE_TTL > 0
+  const uint32_t issued = _digestGetBe32(raw);
+  const uint32_t now = (uint32_t)millis();
+  if ((uint32_t)(now - issued) > (uint32_t)WEBSERVER_DIGEST_NONCE_TTL) {
+    return false;
+  }
+#endif
+
+  return true;
 }
 
 template <typename ServerType>
@@ -219,11 +378,17 @@ void ESP8266WebServerTemplate<ServerType>::requestAuthentication(HTTPAuthMethod 
     _srealm = String(realm);
   }
   if(mode == BASIC_AUTH) {
+    _digestNonceStale = false;
     sendHeader(String(FPSTR(WWW_Authenticate)), String(F("Basic realm=\"")) + _srealm + String('\"'));
   } else {
-    _snonce=_getRandomHexString();
-    _sopaque=_getRandomHexString();
-    sendHeader(String(FPSTR(WWW_Authenticate)), String(F("Digest realm=\"")) +_srealm + String(F("\", qop=\"auth\", nonce=\"")) + _snonce + String(F("\", opaque=\"")) + _sopaque + String('\"'));
+    _ensureDigestAuthMaterial();
+    String header = String(F("Digest realm=\"")) + _srealm + String(F("\", qop=\"auth\", nonce=\"")) + _makeDigestNonce()
+                    + String(F("\", opaque=\"")) + _sopaque + String('\"');
+    if (_digestNonceStale) {
+      header += F(", stale=true");
+      _digestNonceStale = false;
+    }
+    sendHeader(String(FPSTR(WWW_Authenticate)), header);
   }
   using namespace mime;
   send(401, String(FPSTR(mimeTable[html].mimeType)), authFailMsg);
@@ -801,6 +966,7 @@ void ESP8266WebServerTemplate<ServerType>::_handleRequest() {
     _finalizeResponse();
   }
   _currentUri = "";
+  _currentRequestTarget = "";
   delete[] _currentArgs;
   _currentArgs = nullptr;
   _currentArgCount = 0;

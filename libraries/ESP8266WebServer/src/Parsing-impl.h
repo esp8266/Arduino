@@ -47,6 +47,8 @@ typename ESP8266WebServerTemplate<ServerType>::ClientFuture ESP8266WebServerTemp
   String req = client.readStringUntil('\r');
   DBGWS("request: %s\n", req.c_str());
   client.readStringUntil('\n');
+  _digestNonceStale = false;
+  _currentRequestTarget = "";
   //reset header value
   for (int i = 0; i < _headerKeysCount; ++i) {
     _currentHeaders[i].value.clear();
@@ -63,6 +65,7 @@ typename ESP8266WebServerTemplate<ServerType>::ClientFuture ESP8266WebServerTemp
 
   String methodStr = req.substring(0, addr_start);
   String url = req.substring(addr_start + 1, addr_end);
+  _currentRequestTarget = url;
   String versionEnd = req.substring(addr_end + 8);
   _currentVersion = atoi(versionEnd.c_str());
   String searchStr;
