@@ -146,6 +146,11 @@ struct TestServer: public esp8266webserver::ESP8266WebServerTemplate<FakeServer>
     {
         _finalizeResponse();
     }
+    // A plain send() leaves the request version at HTTP/1.0, where chunked encoding is never used.
+    void useHttp11()
+    {
+        _currentVersion = 1;
+    }
 };
 
 }  // namespace
@@ -184,6 +189,7 @@ TEST_CASE("ESP8266WebServer::send leaves no chunk terminator after a short heade
           "[ESP8266WebServer]")
 {
     TestServer server(80);
+    server.useHttp11();
     server.client().limit(8);
     server.setContentLength(CONTENT_LENGTH_UNKNOWN);
     server.send(200, "text/plain", String(""));
