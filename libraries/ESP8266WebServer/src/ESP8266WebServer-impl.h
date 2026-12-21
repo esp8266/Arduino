@@ -582,8 +582,13 @@ void ESP8266WebServerTemplate<ServerType>::send(int code, const char* content_ty
       content_length = std::max((ssize_t)0, stream->streamRemaining());
   _prepareHeader(header, code, content_type, content_length);
   size_t sent = StreamConstPtr(header).sendAll(&_currentClient);
-  if (sent != header.length())
+  if (sent != header.length()) {
       DBGWS("HTTPServer: error: sent %zd on %u bytes\n", sent, header.length());
+      _keepAlive = false;
+      _chunked = false;
+      _currentClient.stop();
+      return;
+  }
   if (content_length)
     return sendContent(stream, content_length);
 }
