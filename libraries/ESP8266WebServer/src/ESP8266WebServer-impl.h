@@ -545,7 +545,7 @@ void ESP8266WebServerTemplate<ServerType>::_prepareHeader(String& response, int 
     }
     sendHeader(String(F("Connection")), String(_keepAlive ? F("keep-alive") : F("close")));
     if (_keepAlive) {
-      sendHeader(String(F("Keep-Alive")), String(F("timeout=")) + HTTP_MAX_CLOSE_WAIT);
+      sendHeader(String(F("Keep-Alive")), String(F("timeout=")) + ((HTTP_MAX_CLOSE_WAIT) / 1000));
     }
 
 
