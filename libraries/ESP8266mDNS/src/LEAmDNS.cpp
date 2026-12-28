@@ -106,7 +106,11 @@ namespace MDNSImplementation
                             DEBUG_EX_INFO(
                                 DEBUG_OUTPUT.printf_P(PSTR("[MDNSResponder] begin: restarting "
                                                            "after interface status changed\n")););
-                            _restart();
+                            // Not after close() or end(): the callback stays registered
+                            if (isRunning())
+                            {
+                                _restart();
+                            }
                             m_bRestarting = false;
                         });
                 });
